@@ -1,0 +1,23 @@
+SELECT 
+    order_id,
+    AVG(quantity) AS avg_quantity
+FROM (
+    SELECT order_id, quantity
+    FROM order_details
+    WHERE quantity > 10
+) AS temp
+GROUP BY order_id;
+
+ --- а якщо була б версія > 8.0 було б
+
+WITH temp AS (
+    SELECT order_id, quantity
+    FROM order_details
+    WHERE quantity > 10
+)
+SELECT 
+    order_id,
+    AVG(quantity) AS avg_quantity
+FROM temp
+GROUP BY order_id;
+

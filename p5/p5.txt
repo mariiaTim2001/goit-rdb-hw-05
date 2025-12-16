@@ -1,0 +1,25 @@
+DROP FUNCTION IF EXISTS DivideFloats;
+
+DELIMITER $$
+
+CREATE FUNCTION DivideFloats(a FLOAT, b FLOAT) 
+RETURNS FLOAT
+DETERMINISTIC
+NO SQL
+BEGIN
+    IF b = 0 THEN
+        RETURN NULL;
+    END IF;
+    RETURN a / b;
+END$$
+
+DELIMITER ;
+
+SELECT 
+    id,
+    order_id,
+    product_id,
+    quantity,
+    DivideFloats(quantity, 6.0) AS quantity_divided_by_10
+FROM order_details
+LIMIT 20;
